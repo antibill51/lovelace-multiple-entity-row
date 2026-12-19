@@ -272,16 +272,30 @@ export const entityStateDisplay = (hass, stateObj, config) => {
         if (isNaN(parseFloat(value)) || !isFinite(value)) {
             // do nothing if not a number
         } else if (config.format === 'duration') {
-            value = secondsToDuration(value, { showZero: config.show_zero_duration, template: config.duration_template }) ?? '0';
+            value =
+                secondsToDuration(value, { showZero: config.show_zero_duration, template: config.duration_template }) ??
+                '0';
             unit = undefined;
         } else if (config.format === 'duration-ms') {
-            value = secondsToDuration(value / 1000, { showZero: config.show_zero_duration, template: config.duration_template }) ?? '0';
+            value =
+                secondsToDuration(value / 1000, {
+                    showZero: config.show_zero_duration,
+                    template: config.duration_template,
+                }) ?? '0';
             unit = undefined;
         } else if (config.format === 'duration-m') {
-            value = secondsToDuration(value * 60, { showZero: config.show_zero_duration, template: config.duration_template }) ?? '0';
+            value =
+                secondsToDuration(value * 60, {
+                    showZero: config.show_zero_duration,
+                    template: config.duration_template,
+                }) ?? '0';
             unit = undefined;
         } else if (config.format === 'duration-h') {
-            value = secondsToDuration(value * 3600, { showZero: config.show_zero_duration, template: config.duration_template }) ?? '0';
+            value =
+                secondsToDuration(value * 3600, {
+                    showZero: config.show_zero_duration,
+                    template: config.duration_template,
+                }) ?? '0';
             unit = undefined;
         }
         return `${value}${unit ? ` ${unit}` : ''}`;
