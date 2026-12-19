@@ -25,13 +25,6 @@ export const numberFormatToLocale = (localeOptions) => {
 export const formatNumber = (num, localeOptions, options) => {
     const locale = localeOptions ? numberFormatToLocale(localeOptions) : undefined;
 
-    // Polyfill for Number.isNaN, which is more reliable than the global isNaN()
-    Number.isNaN =
-        Number.isNaN ||
-        function isNaN(input) {
-            return typeof input === 'number' && isNaN(input);
-        };
-
     if (localeOptions?.number_format !== NumberFormat.none && !Number.isNaN(Number(num)) && Intl) {
         try {
             return new Intl.NumberFormat(locale, getDefaultFormatOptions(num, options)).format(Number(num));
@@ -60,8 +53,9 @@ const getDefaultFormatOptions = (num, options) => {
         return defaultOptions;
     }
 
-    // Keep decimal trailing zeros if they are present in a string numeric value
-    if (!options || (!options.minimumFractionDigits && !options.maximumFractionDigits)) {
+    // Keep decimal trailing zeros if they are present in a string numeric value. An explicit 0
+    // (display_precision 0) is a setting, not an absence - upstream compares to undefined too.
+    if (!options || (options.minimumFractionDigits === undefined && options.maximumFractionDigits === undefined)) {
         const digits = num.indexOf('.') > -1 ? num.split('.')[1].length : 0;
         defaultOptions.minimumFractionDigits = digits;
         defaultOptions.maximumFractionDigits = digits;
