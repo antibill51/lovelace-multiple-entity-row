@@ -11,7 +11,7 @@ describe('secondsToDuration', () => {
     });
 
     it('formats seconds only', () => {
-        expect(secondsToDuration(5)).toBe('5');
+        expect(secondsToDuration(5)).toBe('0:05');
     });
 
     // See https://github.com/benct/lovelace-multiple-entity-row/issues/240 -
